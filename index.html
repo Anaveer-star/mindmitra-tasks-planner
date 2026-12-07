@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMitra – Guided Task Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <h1>MindMitra – Guided Task Planner</h1>
+          <p class="subtitle">Condition-Based Self-Care Tasks &amp; Login Schedule</p>
+        </div>
+      </div>
+      <span class="mode-badge">Standalone Mode (Manual Score Input)</span>
+    </header>
+
+    <!-- Non-Clinical Boundary Banner -->
+    <div class="disclaimer-bar" role="note">
+      <strong>Self-Care Support Only:</strong> MindMitra supports emotional self-reflection and daily habits.
+      It does not diagnose clinical conditions or replace a counsellor or psychologist.
+    </div>
+
+    <!-- Overall Assessment Score Input & Active Plan Summary -->
+    <section class="score-panel" aria-labelledby="scoreHeading">
+      <div class="score-input-box">
+        <h2 id="scoreHeading">Enter Overall Assessment Score (1 – 10)</h2>
+        <p class="helper-text">
+          Add your overall assessment score below and click <strong>Apply Score</strong> to open
+          your matching condition tasks in a new tab.
+        </p>
+
+        <form id="scoreForm" class="score-controls">
+          <label for="scoreInput" class="sr-only">Overall Assessment Score</label>
+          <input
+            id="scoreInput"
+            type="number"
+            min="1"
+            max="10"
+            step="0.1"
+            value="5.5"
+            required
+          />
+          <input
+            id="scoreRange"
+            type="range"
+            min="1"
+            max="10"
+            step="0.1"
+            value="5.5"
+            aria-label="Overall Assessment Score Slider"
+          />
+          <button type="submit" class="btn-apply">Apply Score</button>
+        </form>
+
+        <div class="preset-buttons">
+          <span class="preset-label">Quick Test:</span>
+          <button type="button" class="preset-btn severe" data-score="2.5">Severe (2.5)</button>
+          <button type="button" class="preset-btn moderate" data-score="5.5">Moderate (5.5)</button>
+          <button type="button" class="preset-btn good" data-score="8.5">Above 7–10 (8.5)</button>
+        </div>
+      </div>
+
+      <!-- Active Condition Summary Box -->
+      <div id="activeSummary" class="active-summary pending">
+        <div class="summary-badge" id="summaryBadge">WAITING FOR SCORE</div>
+        <div class="summary-score" id="summaryScoreWrap">
+          Click <strong>Apply Score</strong> to open your tasks in a new tab
+        </div>
+        <ul id="summaryRules" class="summary-rules hidden">
+          <li><strong>Login Requirement:</strong> <span id="summaryLogin">-</span></li>
+          <li><strong>Plan Duration:</strong> <span id="summaryDuration">-</span></li>
+          <li><strong>Focus:</strong> <span id="summaryFocus">-</span></li>
+        </ul>
+        <a
+          id="openTasksTabLink"
+          href="tasks.html"
+          target="_blank"
+          rel="noopener"
+          class="btn-open-tab hidden"
+        >
+          Open Tasks in New Tab ↗
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

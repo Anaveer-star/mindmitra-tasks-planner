@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMitra – Score Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper" id="taskPageRoot">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <h1>MindMitra – Guided Task Planner</h1>
+          <p class="subtitle">Score-Based Condition Tasks &amp; Progress Tracker</p>
+        </div>
+      </div>
+      <a href="index.html" class="btn-back-score">← Change Score</a>
+    </header>
+
+    <!-- Non-Clinical Boundary Banner -->
+    <div class="disclaimer-bar" role="note">
+      <strong>Self-Care Support Only:</strong> MindMitra supports emotional self-reflection and daily habits.
+      It does not diagnose clinical conditions or replace a counsellor or psychologist.
+    </div>
+
+    <!-- Empty state if opened without a score -->
+    <section id="noScoreState" class="empty-state hidden">
+      <h2>No Assessment Score Applied Yet</h2>
+      <p>Please enter your assessment score on the main page and click <strong>Apply Score</strong>.</p>
+      <a href="index.html" class="btn-apply">Go to Score Input</a>
+    </section>
+
+    <!-- Active Task Field (only the field matching applied score appears) -->
+    <section id="fieldsSection" class="fields-section hidden" aria-label="Condition-Based Task Field">
+      <div class="section-heading">
+        <div>
+          <h2>Your Condition Task Field</h2>
+          <p class="applied-score-meta">
+            Applied Assessment Score: <strong id="taskPageScore">-</strong> / 10
+          </p>
+        </div>
+        <button type="button" id="resetAllBtn" class="btn-reset">Reset Saved Progress</button>
+      </div>
+
+      <div class="fields-grid">
+        <!-- FIELD 1: Severe (1 - 3.5) -->
+        <article id="field-severe" class="task-field severe hidden" data-band="severe">
+          <div class="field-header">
+            <div class="field-tag-row">
+              <span class="score-pill severe">Score: 1.0 – 3.5</span>
+              <span class="active-indicator">ACTIVE PLAN</span>
+            </div>
+            <h3>Field 1: Severe Condition</h3>
+            <div class="schedule-badges">
+              <span class="rule-chip">Login: Daily</span>
+              <span class="rule-chip">Duration: 2 Months (60 Days)</span>
+            </div>
+            <p class="field-desc">
+              Gentle, low-effort daily grounding tasks to stabilize mood and stay supported.
+            </p>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-label">
+              <span>Login Progress (2 Months)</span>
+              <span id="login-count-severe">0 / 60 days</span>
+            </div>
+            <div class="progress-track">
+              <div id="login-bar-severe" class="progress-fill severe" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <ul id="tasks-severe" class="task-list"></ul>
+
+          <div class="field-footer">
+            <div class="task-done-text" id="task-done-severe">0 / 5 tasks done</div>
+            <button type="button" class="btn-checkin severe" data-band="severe">
+              Log Daily Check-In
+            </button>
+          </div>
+
+          <div class="support-note">
+            If feeling overwhelmed, reach out to a trusted person or support helpline
+            (Tele-MANAS: <strong>14416</strong> / Kiran: <strong>1800-599-0019</strong>).
+          </div>
+        </article>
+
+        <!-- FIELD 2: Moderate (3.6 - 7.0) -->
+        <article id="field-moderate" class="task-field moderate hidden" data-band="moderate">
+          <div class="field-header">
+            <div class="field-tag-row">
+              <span class="score-pill moderate">Score: 3.6 – 7.0</span>
+              <span class="active-indicator">ACTIVE PLAN</span>
+            </div>
+            <h3>Field 2: Moderate Condition</h3>
+            <div class="schedule-badges">
+              <span class="rule-chip">Login: 3 Times / Week</span>
+              <span class="rule-chip">Duration: 2 Months (24 Sessions)</span>
+            </div>
+            <p class="field-desc">
+              Consistent reflection, mindfulness, and movement to reduce stress and build balance.
+            </p>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-label">
+              <span>Session Progress (2 Months)</span>
+              <span id="login-count-moderate">0 / 24 sessions</span>
+            </div>
+            <div class="progress-track">
+              <div id="login-bar-moderate" class="progress-fill moderate" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <ul id="tasks-moderate" class="task-list"></ul>
+
+          <div class="field-footer">
+            <div class="task-done-text" id="task-done-moderate">0 / 5 tasks done</div>
+            <button type="button" class="btn-checkin moderate" data-band="moderate">
+              Log Weekly Session
+            </button>
+          </div>
+        </article>
+
+        <!-- FIELD 3: Above 7 - 10 (7.1 - 10.0) -->
+        <article id="field-good" class="task-field good hidden" data-band="good">
+          <div class="field-header">
+            <div class="field-tag-row">
+              <span class="score-pill good">Score: 7.1 – 10.0</span>
+              <span class="active-indicator">ACTIVE PLAN</span>
+            </div>
+            <h3>Field 3: Above 7 – 10 (Healthy)</h3>
+            <div class="schedule-badges">
+              <span class="rule-chip">Login: 3 Times / Week</span>
+              <span class="rule-chip">Duration: 1 Month (12 Sessions)</span>
+            </div>
+            <p class="field-desc">
+              Positive maintenance habits, gratitude, and personal growth over one month.
+            </p>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-label">
+              <span>Session Progress (1 Month)</span>
+              <span id="login-count-good">0 / 12 sessions</span>
+            </div>
+            <div class="progress-track">
+              <div id="login-bar-good" class="progress-fill good" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <ul id="tasks-good" class="task-list"></ul>
+
+          <div class="field-footer">
+            <div class="task-done-text" id="task-done-good">0 / 5 tasks done</div>
+            <button type="button" class="btn-checkin good" data-band="good">
+              Log Weekly Session
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
